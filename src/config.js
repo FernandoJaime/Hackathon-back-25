@@ -3,9 +3,11 @@ const { ethers } = require("ethers");
 
 // Config provider
 const provider = new ethers.JsonRpcProvider(process.env.RPC_URL);
+const providerOracle = new ethers.JsonRpcProvider(process.env.RPC_ORACLE_URL);
 
 // Wallet con provider
 const wallet = new ethers.Wallet(process.env.PRIVATE_KEY, provider);
+const walletOracle = new ethers.Wallet(process.env.PRIVATE_KEY_ORACLE, providerOracle);
 
 // ABI de contrato 
 const abi = [
@@ -725,5 +727,6 @@ const contractAddress = process.env.CONTRACT_ADDRESS;
 
 // Instancia del contrato 
 const contract = new ethers.Contract(contractAddress, abi, wallet);
+const contractOracle = new ethers.Contract(contractAddress, abi, walletOracle);
 
-module.exports = { contract };
+module.exports = { contract, contractOracle };
